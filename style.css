@@ -1,0 +1,202 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Главный экран */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.nature-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('nature.jpg') center/cover no-repeat;
+    z-index: -2;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: -1;
+}
+
+.Biker {
+    width: 150px;  /* Ширина фиксирована */
+    transition: transform 0.1s ease; /* Плавность перехода */
+}
+
+.Biker:hover {
+    animation: floating 1s ease-in-out infinite;
+    transform: scale(1000); /* Увеличение на 8% */
+}
+/* ИНТЕРАКТИВ КНОПОК */
+
+/* 1. Кнопка-картинка Sign Up */
+.btn-signup img {
+    height: 100px;
+    transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: grayscale(0.5);
+}
+
+.btn-signup:hover img {
+    transform: scale(1.1) rotate(5deg);
+    filter: grayscale(0) drop-shadow(0 0 15px gold);
+}
+
+/* 2. Обычная кнопка */
+.buy-btn {
+    padding: 15px 40px;
+    background: #ffcc00;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%); /* Скошенные края */
+}
+
+.buy-btn:hover {
+    background: #fff;
+    transform: skewX(-10deg);
+    box-shadow: -10px 10px 0px #000;
+}
+
+/* 3. Навигация */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: #ffcc00;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.main-title {
+    max-width: 80%;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.main-title:hover {
+    animation: floating 1s ease-in-out infinite;
+    transform: scale(1000); /* Увеличение на 8% */
+}
+
+/* Анимация парения для заголовка */
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+/* Новая обертка, которая ставит фото и текст в один ряд */
+.content-wrapper {
+    display: flex;
+    flex-direction: row; /* Выстраивает элементы горизонтально */
+    justify-content: center; /* Центрирует всю конструкцию по экрану */
+    align-items: flex-start; /* Выравнивает фото и текст по верхнему краю */
+    gap: 40px; /* Красивый отступ между карточкой с фото и текстом */
+    max-width: 1200px; /* Чтобы на огромных экранах они не разъезжались слишком далеко */
+    margin: 0 auto; /* Центрирование контейнера */
+    padding: 20px;
+}
+
+/* Твои стили с небольшими исправлениями */
+.article-container {
+    /* Свойство align-items: right; удалено, так как оно здесь не работает */
+    max-width: 600px;
+    padding: 40px;
+    background: linear-gradient(145deg, #00a2ff, #05b61dc5);
+    border-left: 4px solid #d4af37;
+    box-shadow: 20px 20px 60px #00cc2291;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 0; /* Чтобы заголовок был вровень с верхом картинки */
+    margin-bottom: 20px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    text-align: center; /* Текст заголовка по центру */
+}
+
+p {
+    font-weight: 300;
+    font-size: 1.1rem;
+    text-align: justify; /* Основной текст ровно по ширине блога */
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #fff; /* Цвет текста, чтобы читался на сине-зеленом градиенте */
+}
+
+.highlight {
+    color: #d4af37;
+    font-style: italic;
+}
+
+/* Чтобы на мобилках всё не сжималось, а красиво вставало друг под друга */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+
+/* Контейнер для всех падающих элементов */
+.rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Чтобы сквозь колеса можно было кликать на кнопки */
+    z-index: 9999; /* Чтобы колеса летали поверх фона, но если нужно пустить их ЗА текстом, поставь -1 */
+    overflow: hidden;
+}
+
+/* Стили для самого колеса */
+.falling-wheel {
+    position: absolute;
+    top: -100px; /* Прячем колесо за верхним краем экрана перед стартом */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" stroke="white" stroke-width="2" fill="none"/><circle cx="50" cy="50" r="8" fill="white"/><path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="white" stroke-width="1"/></svg>'); 
+    /* Выше вставлен SVG-код белого колеса со спицами. Если у тебя есть своя картинка, замени url(...) на url('wheel.png') */
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.3; /* Делаем полупрозрачными, чтобы они не отвлекали от текста */
+    animation: fall linear infinite;
+}
+
+/* Анимация падения и кручения */
+@keyframes fall {
+    0% {
+        top: -100px;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 105vh; /* Падает до самого низа экрана */
+        transform: rotate(360deg); /* Делает полный оборот */
+    }
+}

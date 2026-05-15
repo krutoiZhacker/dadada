@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>2026 RACE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="nature-bg"></div>
+        <div class="overlay"></div>
+        
+        <nav>
+          
+            <div class="nav-links">
+                <a href="#">Гонка</a>
+                <a href="#">Участники</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <img src="25.png" alt="Title" class="main-title">
+            <div class="cta-wrapper">
+                <a href="#" class="btn-signup">
+                    <img src="2020.png" alt="Sign Up">
+                </a>
+            </div>
+        </div>
+    </header>
+
+<section class="info-section">
+    <div class="texture-divider"></div>
+    
+    <!-- выравнивания в одну строку -->
+    <div class="content-wrapper">
+        
+        <div class="container">
+            <div class="card">
+                <img src="13.png" alt="Biker" class="Biker">
+                <button class="buy-btn">Купить билет</button>
+            </div>
+        </div>
+
+        <div class="article-container">
+            <h1>Танец спиц</h1>
+            <p>
+                Велогонка — это не просто состязание мускулов, это симфония из углеродного волокна, учащенного пульса и свиста ветра в вентиляционных отверстиях шлема. Когда пелотон срывается с места, пространство сжимается до узкой полоски асфальта, а время начинает измеряться не секундами, а оборотами педалей. В этом хаосе скоростей рождается странная, почти медитативная гармония: атлеты замирают в аэродинамическом поклоне, сливаясь со своими машинами в единый механизм. Здесь каждый подъем — это вызов гравитации, а каждый спуск — опасный флирт с пределом возможного. В пыли дорог и блеске хромированных спиц куется истинная свобода, где единственным законом остается инерция, а единственной целью — горизонт, который вечно ускользает вперед, приглашая к новому рывку за грань человеческой выносливости.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<script>
+function createWheelRain() {
+    // Создаем контейнер для колес и добавляем его на страницу
+    const container = document.createElement('div');
+    container.className = 'rain-container';
+    document.body.appendChild(container);
+
+    // Функция, которая создает одно колесо
+    function spawnWheel() {
+        const wheel = document.createElement('div');
+        wheel.className = 'falling-wheel';
+
+        // Случайные настройки для каждого колеса
+        const size = Math.random() * 40 + 20; // Размер от 20px до 60px
+        const leftPosition = Math.random() * 100; // Случайная точка по ширине (в %)
+        const duration = Math.random() * 4 + 4; // Скорость падения от 4 до 8 секунд
+        const delay = Math.random() * 2; // Небольшая задержка перед стартом
+
+        // Применяем стили к колесу
+        wheel.style.width = `${size}px`;
+        wheel.style.height = `${size}px`;
+        wheel.style.left = `${leftPosition}%`;
+        wheel.style.animationDuration = `${duration}s`;
+        wheel.style.animationDelay = `${delay}s`;
+
+        // Добавляем колесо в контейнер
+        container.appendChild(wheel);
+
+        // Удаляем колесо после того, как оно улетело за экран, чтобы сайт не лагал
+        setTimeout(() => {
+            wheel.remove();
+        }, (duration + delay) * 1000);
+    }
+
+    // Каждые 300 миллисекунд создаем новое колесо
+    setInterval(spawnWheel, 300);
+}
+
+// Запускаем магию после загрузки страницы
+window.addEventListener('DOMContentLoaded', createWheelRain);
+</script>
+</body>
+</html>
